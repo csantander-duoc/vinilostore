@@ -1,10 +1,10 @@
 package cl.duoc.vinilostore.model;
 
 public class Tamanio {
-    private int id;
-    private int nombre;
+    private final int id;
+    private String nombre;
 
-    public Tamanio(int id, int nombre) {
+    public Tamanio(int id, String nombre) {
         this.id = id;
         this.nombre = nombre;
     }
@@ -13,11 +13,11 @@ public class Tamanio {
         return id;
     }
 
-    public int getNombre() {
+    public String getNombre() {
         return nombre;
     }
 
-    public void setNombre(int nombre) {
+    public void setNombre(String nombre) {
         this.nombre = nombre;
     }
 }

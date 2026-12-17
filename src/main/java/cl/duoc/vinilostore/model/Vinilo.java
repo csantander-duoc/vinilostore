@@ -4,8 +4,8 @@ public class Vinilo extends Producto{
     private Velocidad velocidad;
     private Tamanio tamanio;
 
-    public Vinilo(int id, String titulo, String nombre_artista, int precio_venta, int stock, int anio, Genero genero, Velocidad velocidad, Tamanio tamanio) {
-        super(id, titulo, nombre_artista, precio_venta, stock, anio, genero);
+    public Vinilo(int id, String titulo, String artista, int precio, int stock, int anio, Genero genero, Velocidad velocidad, Tamanio tamanio, TipoProducto tipoProducto) {
+        super(id, titulo, artista, precio, stock, anio, genero, tipoProducto);
         this.velocidad = velocidad;
         this.tamanio = tamanio;
     }

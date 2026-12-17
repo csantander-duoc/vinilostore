@@ -2,23 +2,25 @@ package cl.duoc.vinilostore.model;
 
 public class Producto {
 
-    private int id;
+    private final int id;
     private String titulo;
-    private String nombre_artista;
-    private int precio_venta;
+    private String artista;
+    private int precio;
     private int stock;
     private int anio;
     private Genero genero;
+    private TipoProducto tipoProducto;
 
 
-    public Producto(int id, String titulo, String nombre_artista, int precio_venta, int stock, int anio, Genero genero) {
+    public Producto(int id, String titulo, String artista, int precio, int stock, int anio, Genero genero, TipoProducto tipoProducto) {
         this.id = id;
         this.titulo = titulo;
-        this.nombre_artista = nombre_artista;
-        this.precio_venta = precio_venta;
+        this.artista = artista;
+        this.precio = precio;
         this.stock = stock;
         this.anio = anio;
         this.genero = genero;
+        this.tipoProducto = tipoProducto;
     }
 
     public int getId() {
@@ -33,20 +35,20 @@ public class Producto {
         this.titulo = titulo;
     }
 
-    public String getNombre_artista() {
-        return nombre_artista;
+    public String getArtista() {
+        return artista;
     }
 
-    public void setNombre_artista(String nombre_artista) {
-        this.nombre_artista = nombre_artista;
+    public void setArtista(String nombre_artista) {
+        this.artista = nombre_artista;
     }
 
-    public int getPrecio_venta() {
-        return precio_venta;
+    public int getPrecio() {
+        return precio;
     }
 
-    public void setPrecio_venta(int precio_venta) {
-        this.precio_venta = precio_venta;
+    public void setPrecio(int precio_venta) {
+        this.precio = precio_venta;
     }
 
     public int getStock() {
@@ -71,5 +73,13 @@ public class Producto {
 
     public void setGenero(Genero genero) {
         this.genero = genero;
+    }
+
+    public TipoProducto getTipoProducto() {
+        return tipoProducto;
+    }
+
+    public void setTipoProducto(TipoProducto tipoProducto) {
+        this.tipoProducto = tipoProducto;
     }
 }

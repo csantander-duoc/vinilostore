@@ -1,7 +1,7 @@
 package cl.duoc.vinilostore.model;
 
 public class Genero {
-    private int id;
+    private final int id;
     private String nombre;
 
     public Genero(int id, String nombre) {
@@ -17,7 +17,7 @@ public class Genero {
         return nombre;
     }
 
-    public String setNombre(String nombre) {
+    public void setNombre(String nombre) {
         this.nombre = nombre;
     }
 }
