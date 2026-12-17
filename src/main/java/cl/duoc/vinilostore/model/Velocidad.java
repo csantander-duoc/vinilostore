@@ -20,4 +20,9 @@ public class Velocidad {
     public void setRpm(String rpm) {
         this.rpm = rpm;
     }
+
+    @Override
+    public String toString() {
+        return rpm;
+    }
 }

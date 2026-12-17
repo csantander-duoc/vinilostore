@@ -48,10 +48,10 @@
                         <Label text="Año" GridPane.rowIndex="5" />
                         <TextField fx:id="txtAnio" maxWidth="-Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                         <Label text="Género" GridPane.rowIndex="6" />
-                        <ComboBox fx:id="cmbTexto" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                        <Label text="Velocidad" GridPane.rowIndex="7" />
+                        <ComboBox fx:id="cmbGenero" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                        <Label fx:id="lblVelocidad" text="Velocidad" GridPane.rowIndex="7" />
                         <ComboBox fx:id="cmbVelocidad" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-                        <Label text="Tamaño" GridPane.rowIndex="8" />
+                        <Label fx:id="lblTamanio" text="Tamaño" GridPane.rowIndex="8" />
                         <ComboBox fx:id="cmbTamanio" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="8" />
                      </children>
                   </GridPane>

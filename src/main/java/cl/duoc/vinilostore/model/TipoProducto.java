@@ -21,5 +21,8 @@ public class TipoProducto {
         return id;
     }
 
-
+    @Override
+    public String toString() {
+        return nombre;
+    }
 }
