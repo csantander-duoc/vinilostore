@@ -1,11 +1,17 @@
 package cl.duoc.vinilostore.controller;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.Locale;
 
 
@@ -37,4 +43,28 @@ public class MainController {
     private void onGuardar() {
 
     }
+    @FXML
+    private void onOpenCarrito() throws IOException{
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/cl/duoc/vinilostore/view/carrito_modal.fxml")
+        );
+
+        Parent root = loader.load();
+
+        Stage stage = new Stage();
+
+        stage.setTitle("Mi carrito");
+        stage.setScene(new Scene(root));
+
+        // Configuración modal
+        stage.initModality(Modality.APPLICATION_MODAL);
+
+        // Evita que se redimensione
+        stage.setResizable(false);
+
+        // Mostrar ventana
+        stage.showAndWait();
+
+    }
+
 }
