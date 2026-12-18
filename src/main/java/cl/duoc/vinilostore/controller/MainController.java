@@ -81,6 +81,7 @@ public class MainController {
     private void onLimpiar() {
 
     }
+
     private boolean validarCampos() {
         if (txtTitulo.getText().trim().isEmpty()) {
             return false;
