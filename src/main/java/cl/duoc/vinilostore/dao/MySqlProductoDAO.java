@@ -33,9 +33,9 @@ public class MySqlProductoDAO implements ProductoDAO{
                 "    ON p.tipo_producto_id = tp.id " +
                 "INNER JOIN genero g " +
                 "    ON p.genero_id = g.id " +
-                "INNER JOIN velocidad v " +
+                "LEFT JOIN velocidad v " +
                 "    ON p.velocidad_id = v.id " +
-                "INNER JOIN tamanio t " +
+                "LEFT JOIN tamanio t " +
                 "    ON p.tamanio_id = t.id;";
         List<Producto> productos = new ArrayList<>();
 
