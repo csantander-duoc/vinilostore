@@ -40,15 +40,21 @@ public class MainController {
     @FXML private TextField txtAnio;
     @FXML private Label lblTamanio;
     @FXML private Label lblVelocidad;
+    @FXML private Label lblFormulario;
+    @FXML private Label lblInventario;
     @FXML private TableView<String> tblProductos;
-
-
+    @FXML private Button btnEliminar;
+    @FXML private Button btnEditar;
+    @FXML private Button btnAgregarCarrito;
+    @FXML private Button btnVerCarrito;
 
     private List<Genero> generos = new ArrayList<>();
     private List<Velocidad> velocidades = new ArrayList<>();
     private List<Tamanio> tamanios = new ArrayList<>();
     private List<TipoProducto> tipoproductos = new ArrayList<>();
     private List<Producto> productos = new ArrayList<>();
+
+    private boolean modo_edicion = false;
 
     @FXML
     private void initialize() {
@@ -68,16 +74,7 @@ public class MainController {
         txtStock.setText("");
         txtAnio.setText("");
 
-        //cmbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
 
-        /*colId.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getId()));
-        colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
-        colDescripcion.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDescripcion()));
-        colSesiones.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getSesiones()));
-        colDuracion.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getDuracion()));
-        colCosto.setCellValueFactory(c ->
-                new SimpleStringProperty(formatearCosto(c.getValue().calcularCostoTratamiento())));
-        tabla.setPlaceholder(new Label("No hay tratamientos para mostrar."));*/
     }
 
     @FXML
@@ -103,6 +100,36 @@ public class MainController {
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.setResizable(false);
         stage.showAndWait();
+    }
+
+    @FXML
+    private void onEditar(){
+        if (!modo_edicion){
+            modo_edicion = true;
+            tblProductos.setDisable(true);
+            lblFormulario.setText("Editar producto");
+            lblInventario.setDisable(true);
+            btnEliminar.setDisable(true);
+            btnAgregarCarrito.setDisable(true);
+            btnVerCarrito.setDisable(true);
+            btnEditar.setText("Cancelar");
+        } else {
+            modo_edicion = false;
+            tblProductos.setDisable(false);
+            lblFormulario.setText("Agregar producto");
+            lblInventario.setDisable(false);
+            btnEliminar.setDisable(false);
+            btnAgregarCarrito.setDisable(false);
+            btnVerCarrito.setDisable(false);
+            btnEditar.setText("Editar");
+        }
+
+
+    }
+
+    @FXML
+    private void onEliminar(){
+
     }
 
     private void cargarEntidades(){
@@ -137,6 +164,7 @@ public class MainController {
         cmbTamanio.setDisable(esVinilo);
         lblTamanio.setDisable(esVinilo);
     }
+
 
 
 }
