@@ -84,9 +84,85 @@ public class MainController {
     private void onLimpiar() {
 
     }
+    private boolean validarCampos() {
+        if (txtTitulo.getText().trim().isEmpty()) {
+            return false;
+        }
+        if (txtArtista.getText().trim().isEmpty()) {
+            return false;
+        }
+        if (cmbTipo.getValue() == null) {
+            return false;
+        }
+        if (cmbGenero.getValue() == null) {
+            return false;
+        }
+        try {
+            int precio = Integer.parseInt(txtPrecio.getText().trim());
+            if (precio <= 0) {
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            return false;
+        }
+        try {
+            int stock = Integer.parseInt(txtStock.getText().trim());
+            if (stock < 0) {
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            return false;
+        }
+        try {
+            int anio = Integer.parseInt(txtAnio.getText().trim());
+            if (anio < 1900 || anio > 2026) {
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            return false;
+        }
+        if (cmbTipo.getValue().getId()==1){
+            if (cmbVelocidad.getValue() == null) {
+                return false;
+            }
+            if (cmbTamanio.getValue()== null){
+                return false;
+            }
+        }
+
+        return true;
+    }
 
     @FXML
     private void onGuardar() {
+        if(!validarCampos()){
+            return;
+        }
+        String titulo = txtTitulo.getText().trim();
+        String artista = txtArtista.getText().trim();
+
+        int precio = Integer.parseInt(txtPrecio.getText().trim());
+        int stock = Integer.parseInt(txtStock.getText().trim());
+        int anio = Integer.parseInt(txtAnio.getText().trim());
+        TipoProducto tipo_producto = cmbTipo.getSelectionModel().getSelectedItem();
+        Genero genero = cmbGenero.getSelectionModel().getSelectedItem();
+        if (tipo_producto.getId() == 1){
+            Velocidad velocidad = cmbVelocidad.getSelectionModel().getSelectedItem();
+            Tamanio tamanio = cmbTamanio.getSelectionModel().getSelectedItem();
+            Producto producto = new Vinilo(0, titulo, artista, precio, stock, anio, genero, velocidad, tamanio, tipo_producto);
+            try{
+                productoDAO.insertar(producto);
+            }catch (PersistenciaException e){
+                System.out.println("Error al insertar");
+            }
+        }else {
+            Producto producto = new CD(0,titulo, artista, precio, stock, anio, genero,tipo_producto);
+            try{
+                productoDAO.insertar(producto);
+            }catch (PersistenciaException e){
+                System.out.println("Error al insertar");
+            }
+        }
 
     }
 
