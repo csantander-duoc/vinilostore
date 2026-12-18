@@ -1,6 +1,3 @@
-DELETE FROM genero;
-DELETE FROM tipo_producto;
-
 INSERT INTO genero (id,nombre)
 VALUES
     (1,'Rock'),

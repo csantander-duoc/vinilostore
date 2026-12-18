@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="900.0" style="-fx-font-size: 13px; -fx-background-color: #F1F5F9;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.vinilostore.controller.MainController">
+<VBox minHeight="-Infinity" minWidth="-Infinity" prefHeight="471.0" prefWidth="900.0" style="-fx-font-size: 13px; -fx-background-color: #F1F5F9;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.vinilostore.controller.MainController">
    <children>
       <HBox prefHeight="100.0" prefWidth="200.0" spacing="30.0">
          <children>
@@ -83,14 +83,14 @@
                      </children></VBox>
                </children>
             </VBox>
-            <VBox minHeight="-Infinity" minWidth="-Infinity" prefHeight="326.0" prefWidth="455.0">
+            <VBox minHeight="-Infinity" minWidth="-Infinity" prefHeight="384.0" prefWidth="538.0">
                <children>
                   <Label fx:id="lblInventario" text="Inventario">
                      <font>
                         <Font name="System Bold" size="17.0" />
                      </font>
                   </Label>
-                  <TableView fx:id="tblProductos" prefHeight="350.0" prefWidth="72.0">
+                  <TableView fx:id="tblProductos" prefHeight="301.0" prefWidth="440.0">
                     <columns>
                       <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo" />
                       <TableColumn fx:id="colTitulo" prefWidth="75.0" text="Titulo" />
@@ -102,31 +102,15 @@
                   </TableView>
                   <HBox alignment="CENTER_RIGHT" prefHeight="38.0" prefWidth="455.0" spacing="15.0">
                      <children>
+                        <Button fx:id="btnEditar" layoutX="106.0" layoutY="40.0" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onAction="#onEditar" prefHeight="27.0" prefWidth="91.0" style="-fx-background-color: #345A80; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold;" text="Editar">
+                           <font>
+                              <Font name="Segoe UI Bold" size="14.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets top="15.0" />
+                           </HBox.margin>
+                        </Button>
                         <Button fx:id="btnEliminar" layoutX="159.0" layoutY="40.0" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onAction="#onEliminar" prefHeight="27.0" prefWidth="80.0" style="-fx-background-color: db1300; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold;" text="Eliminar">
-                           <font>
-                              <Font name="Segoe UI Bold" size="14.0" />
-                           </font>
-                           <HBox.margin>
-                              <Insets top="15.0" />
-                           </HBox.margin>
-                        </Button>
-                        <Button fx:id="btnEditar" layoutX="106.0" layoutY="40.0" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onAction="#onEditar" prefHeight="27.0" prefWidth="56.0" style="-fx-background-color: #345A80; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold;" text="Editar">
-                           <font>
-                              <Font name="Segoe UI Bold" size="14.0" />
-                           </font>
-                           <HBox.margin>
-                              <Insets top="15.0" />
-                           </HBox.margin>
-                        </Button>
-                        <Button fx:id="btnAgregarCarrito" layoutX="230.0" layoutY="40.0" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" prefHeight="27.0" prefWidth="140.0" style="-fx-background-color: #345A80; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold;" text="Agregar a carrito">
-                           <font>
-                              <Font name="Segoe UI Bold" size="14.0" />
-                           </font>
-                           <HBox.margin>
-                              <Insets top="15.0" />
-                           </HBox.margin>
-                        </Button>
-                        <Button fx:id="btnVerCarrito" layoutX="323.0" layoutY="40.0" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onAction="#onOpenCarrito" prefHeight="27.0" prefWidth="133.0" style="-fx-background-color: #345A80; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold;" text="Ver carrito (0)">
                            <font>
                               <Font name="Segoe UI Bold" size="14.0" />
                            </font>
@@ -141,9 +125,24 @@
                   </HBox>
                </children>
             </VBox>
-         </children></HBox>
+         </children>
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
+         <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+         </padding></HBox>
+      <HBox fx:id="pnlPrompter" alignment="CENTER_RIGHT" prefHeight="29.0" prefWidth="900.0" style="-fx-background-color: #345A80;">
+         <children>
+            <Label fx:id="lblPrompter" prefHeight="24.0" prefWidth="902.0" text="Label" textFill="WHITE">
+               <font>
+                  <Font name="System Italic" size="15.0" />
+               </font>
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
+            </Label>
+         </children>
+      </HBox>
    </children>
-   <padding>
-      <Insets bottom="10.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
 </VBox>

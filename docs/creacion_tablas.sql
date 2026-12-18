@@ -1,7 +1,3 @@
-DROP TABLE producto;
-DROP TABLE genero;
-DROP TABLE tipo_producto;
-
 CREATE TABLE tipo_producto(
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(50) NOT NULL UNIQUE
